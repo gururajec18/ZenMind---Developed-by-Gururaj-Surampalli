@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenMind - AI Stress Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <h1>ZenMind</h1>
+                <h4>Developed by Gururaj Surampalli</h4>
+            </div>
+            <p class="subtitle">AI-Powered Stress & Wellbeing Analysis</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Step 1: Introduction -->
+            <section id="step-intro" class="step active">
+                <div class="card intro-card">
+                    <div class="icon-container">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h2>Check Your Stress Levels</h2>
+                    <p>Our intelligent system analyzes your facial micro-expressions and combines it with a
+                        psychological assessment to evaluate your current stress levels in real-time.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-camera-retro"></i> <span>Facial visual analysis</span></li>
+                        <li><i class="fa-solid fa-clipboard-question"></i> <span>Short behavioral questionnaire</span>
+                        </li>
+                        <li><i class="fa-solid fa-spa"></i> <span>Personalized remedies</span></li>
+                    </ul>
+                    <button id="btn-start" class="btn btn-primary w-full">Start Analysis <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <p class="notice"><small>Note: This tool is for informational purposes only and does not replace
+                            professional medical advice.</small></p>
+                </div>
+            </section>
+
+            <!-- Step 2: Camera Capture -->
+            <section id="step-camera" class="step hidden">
+                <div class="card camera-card">
+                    <h2><i class="fa-solid fa-camera"></i> ZenMind-Facial Analysis</h2>
+                    <p>Please position your face in the center of the camera and maintain a neutral expression.</p>
+
+                    <div class="camera-container">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="canvas" class="hidden"></canvas>
+                        <img id="captured-image" class="hidden" alt="Captured Face" />
+                        <div class="overlay-guide" id="face-guide"></div>
+
+                        <div id="analysis-overlay" class="hidden">
+                            <div class="scanner-line"></div>
+                            <div class="analysis-text" id="analysis-status">Scanning facial features...</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="analysis-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button id="btn-capture" class="btn btn-primary"><i class="fa-solid fa-camera"></i>
+                            Capture</button>
+                        <button id="btn-retake" class="btn btn-secondary hidden"><i
+                                class="fa-solid fa-rotate-right"></i> Retake</button>
+                        <button id="btn-analyze" class="btn btn-success hidden"><i class="fa-solid fa-microchip"></i>
+                            Analyze</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Questionnaire -->
+            <section id="step-questionnaire" class="step hidden">
+                <div class="card quiz-card">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Behavioral Assessment</h2>
+                    <p>In the last month, how often have you...</p>
+
+                    <form id="stress-form">
+                        <div class="question" id="q1">
+                            <h3>1. Been upset because of something that happened unexpectedly?</h3>
+                            <div class="options">
+                                <label><input type="radio" name="q1" value="0" required> Never</label>
+                                <label><input type="radio" name="q1" value="1"> Almost Never</label>
+                                <label><input type="radio" name="q1" value="2"> Sometimes</label>
+                                <label><input type="radio" name="q1" value="3"> Fairly Often</label>
+                                <label><input type="radio" name="q1" value="4"> Very Often</label>
+                            </div>
+                        </div>
+
+                        <div class="question" id="q2">
+                            <h3>2. Felt that you were unable to control the important things in your life?</h3>
+                            <div class="options">
+                                <label><input type="radio" name="q2" value="0" required> Never</label>
+                                <label><input type="radio" name="q2" value="1"> Almost Never</label>
+                                <label><input type="radio" name="q2" value="2"> Sometimes</label>
+                                <label><input type="radio" name="q2" value="3"> Fairly Often</label>
+                                <label><input type="radio" name="q2" value="4"> Very Often</label>
+                            </div>
+                        </div>
+
+                        <div class="question" id="q3">
+                            <h3>3. Felt nervous and "stressed"?</h3>
+                            <div class="options">
+                                <label><input type="radio" name="q3" value="0" required> Never</label>
+                                <label><input type="radio" name="q3" value="1"> Almost Never</label>
+                                <label><input type="radio" name="q3" value="2"> Sometimes</label>
+                                <label><input type="radio" name="q3" value="3"> Fairly Often</label>
+                                <label><input type="radio" name="q3" value="4"> Very Often</label>
+                            </div>
+                        </div>
+
+                        <div class="question" id="q4">
+                            <h3>4. Felt difficulties were piling up so high that you could not overcome them?</h3>
+                            <div class="options">
+                                <label><input type="radio" name="q4" value="0" required> Never</label>
+                                <label><input type="radio" name="q4" value="1"> Almost Never</label>
+                                <label><input type="radio" name="q4" value="2"> Sometimes</label>
+                                <label><input type="radio" name="q4" value="3"> Fairly Often</label>
+                                <label><input type="radio" name="q4" value="4"> Very Often</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">View Results <i
+                                class="fa-solid fa-chart-pie"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Step 4: Results -->
+            <section id="step-results" class="step hidden">
+                <div class="card result-card">
+                    <div class="result-header">
+                        <div class="status-icon" id="result-icon">
+                            <i class="fa-solid fa-face-smile"></i>
+                        </div>
+                        <h2 id="result-title">Normal Status</h2>
+                        <div class="stress-meter">
+                            <div class="meter-fill" id="meter-fill"></div>
+                        </div>
+                        <p id="result-description">Your stress levels are well within the normal range. Keep up the good
+                            work!</p>
+                    </div>
+
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-item">
+                            <i class="fa-solid fa-camera"></i>
+                            <div>
+                                <h4>Facial Analysis</h4>
+                                <p id="face-result-text" class="text-sm">Relaxed micro-expressions</p>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <div>
+                                <h4>Assessment Score</h4>
+                                <p id="quiz-result-text" class="text-sm">Low stress indicators</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3><i class="fa-solid fa-hand-holding-heart"></i> Remedies & Recommendations</h3>
+                        <ul id="remedy-list">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+
+                    <button id="btn-restart" class="btn btn-secondary w-full"><i class="fa-solid fa-rotate-left"></i>
+                        Start New Analysis</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
